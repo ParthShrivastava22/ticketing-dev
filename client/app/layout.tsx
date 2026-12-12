@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Pixelify_Sans } from "next/font/google";
 import "./globals.css";
+import "./pixel.css";
 import { Toaster } from "@/components/ui/sonner";
 import { buildServerClient } from "@/lib/server-client";
 import Header from "@/components/Header"; // Assuming this is where you create it
@@ -12,6 +13,11 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const pixel = Pixelify_Sans({
+  variable: "--font-pixel",
   subsets: ["latin"],
 });
 
@@ -36,14 +42,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${pixel.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {/* Pass the fetched data down as a prop */}
         <Header currentUser={currentUser} />
 
         {/* Wrap children in a main tag to take up remaining height */}
-        <main className="flex-1">{children}</main>
+        <div className="flex-1">{children}</div>
 
         <Toaster />
       </body>
