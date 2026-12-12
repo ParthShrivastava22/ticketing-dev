@@ -34,7 +34,7 @@ router.post(
     if (!order) throw new NotFoundError();
     if (order.userId !== req.currentUser!.id) throw new NotAuthorizedError();
     if (order.status === OrderStatus.Cancelled)
-      throw new BadRequestError("The order is cancelled, can't pay for it");
+      throw new BadRequestError("The order is cancelled, cannot pay for it");
 
     const paymentIntent = await stripe.paymentIntents.create({
       amount: Math.round(order.price * 100),
