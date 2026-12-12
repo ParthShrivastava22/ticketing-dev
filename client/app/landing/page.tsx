@@ -16,7 +16,7 @@ export default async function LandingPage() {
       {currentUser ? (
         <h1 className="text-2xl font-bold">You are Signed In</h1>
       ) : (
-        <h1 className="text-2xl font-bold">You ain't signed in bruv</h1>
+        <h1 className="text-2xl font-bold">You ain't signed in bruh...</h1>
       )}
     </div>
   );
