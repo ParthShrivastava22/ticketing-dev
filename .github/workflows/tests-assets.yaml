@@ -1,7 +1,9 @@
 name: tests-assets
 
 on:
-  pull_request
+  pull_request:
+    paths:
+      - "assets/**"
 
 jobs:
   build:
